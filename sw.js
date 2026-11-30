@@ -1,6 +1,6 @@
 /* MICS service worker: keeps the app opening offline. Your data is in your Google account (or this phone), not here. */
-var CACHE = 'mics-v3';
-var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'firebase-config.js', 'icon-180.png', 'icon-vendors.png', 'icon-projects.png', 'icon-192.png', 'icon-512.png'];
+var CACHE = 'mics-v5';
+var SHELL = ['./', 'index.html', 'partner.html', 'manifest.webmanifest', 'partner.webmanifest', 'firebase-config.js', 'icon-180.png', 'icon-vendors.png', 'icon-projects.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -28,11 +28,11 @@ self.addEventListener('fetch', function (e) {
       fetch(req, { cache: 'no-store' }).then(function (res) {
         if (res && res.status === 200) {
           var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req.mode === 'navigate' ? 'index.html' : req, copy); });
+          caches.open(CACHE).then(function (c) { c.put(req.mode === 'navigate' ? new Request(url.origin + url.pathname) : req, copy); });
         }
         return res;
       }).catch(function () {
-        return caches.match(req.mode === 'navigate' ? 'index.html' : req).then(function (hit) { return hit || caches.match('index.html'); });
+        return caches.match(req.mode === 'navigate' ? new Request(url.origin + url.pathname) : req).then(function (hit) { return hit || caches.match(/partner/.test(url.pathname) ? 'partner.html' : 'index.html'); });
       })
     );
     return;

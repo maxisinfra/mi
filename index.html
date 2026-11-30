@@ -179,6 +179,60 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-mono
 .gbtn[disabled]{opacity:.6;pointer-events:none}
 @media (min-width:700px){.big{min-height:240px}}
 @media (max-width:359px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.callrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---- partner desk (shared by MICS and MICS Partners) ---- */
+.sp{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.sp.cold{background:#E4E9ED;color:#37474F}.sp.positive{background:#FBF0D9;color:#8A5A00}.sp.final{background:#DCEBFA;color:#0B4F94}.sp.done{background:#E3F2E9;color:#0E7A3D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){}
+.sp.cold{background:#2A3238;color:#C5D0D8}.sp.positive{background:#352A12;color:#F2C26B}.sp.final{background:#16283D;color:#8EC1F5}.sp.done{background:#16301F;color:#3DBE74}}
+.sbar{display:flex;gap:4px;margin:10px 0 6px}
+.sbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.sbar.cold i.on{background:#6B7F8C}.sbar.positive i.on{background:#D18A00}.sbar.final i.on{background:#1A73D9}.sbar.done i.on{background:#0E7A3D}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stile{background:var(--surf);border:1px solid var(--line);border-left-width:8px;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;text-align:left}
+.stile b{font-size:32px;line-height:1.1}
+.stile span{font-size:15px;color:var(--mut);font-weight:600}
+.stile.cold{border-left-color:#6B7F8C}.stile.positive{border-left-color:#D18A00}.stile.final{border-left-color:#1A73D9}.stile.done{border-left-color:#0E7A3D}
+.stile.on{box-shadow:0 0 0 2px var(--acc) inset}
+.brow{padding:14px 0;border-top:1px solid var(--line);min-width:0}
+.brow:first-child{border-top:0}
+.brow .top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brow .nm{font-weight:700;font-size:17px;overflow-wrap:anywhere;min-width:0}
+.brow.mine .nm::after{content:" (you)";color:var(--acc);font-weight:600}
+.brow .nt{font-size:15px;color:var(--mut);overflow-wrap:anywhere;margin-top:2px}
+.brow .tm{font-size:13px;color:var(--mut)}
+.ph{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.ph small{display:block;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.actr{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);min-width:0}
+.actr:first-child{border-top:0}
+.actr .main{flex:1;min-width:0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:800;flex:none}
+.thread{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.bub{max-width:86%;padding:10px 14px;border-radius:18px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere;min-width:0}
+.bub.mine{align-self:flex-end;background:var(--acc);color:var(--acc-ink);border-bottom-right-radius:6px}
+.bub.theirs{align-self:flex-start;background:var(--surf);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bt{white-space:pre-wrap;font-size:17px}
+.bm{font-size:12px;opacity:.75;align-self:flex-end}
+.bf{display:flex;align-items:center;gap:8px;text-align:left;background:rgba(0,0,0,.1);border-radius:12px;padding:10px 12px;font-weight:600;min-width:0;color:inherit}
+.bub.theirs .bf{background:var(--bg)}
+.bf span{min-width:0;overflow-wrap:anywhere;flex:1}
+.bf small{opacity:.75;flex:none}
+.dsep{align-self:center;font-size:13px;color:var(--mut);font-weight:600;padding:6px 0}
+.cin{min-height:54px;max-height:140px;resize:none;border-radius:20px!important;flex:1}
+.ibtn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.ibtn[disabled]{opacity:.45;pointer-events:none}
+.foot .in.col{flex-direction:column;gap:10px}
+.foot .line{display:flex;gap:10px;align-items:flex-end}
+.bdg{min-width:26px;height:26px;border-radius:13px;background:var(--dang);color:#fff;font-size:14px;font-weight:800;display:inline-grid;place-items:center;padding:0 7px}
+.bdg.corner{position:absolute;top:12px;right:14px;z-index:2}
+.tile,.card{position:relative}
+.big.des{background:#0F5C73;color:#fff}
+.sw{display:flex;gap:12px;align-items:flex-start;padding:4px 0}
+.sw input{width:28px;height:28px;accent-color:var(--acc);flex:none;margin-top:2px}
+.sw small{display:block;color:var(--mut);font-size:14px}
+.stch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stch button{padding:14px 10px;border-radius:16px;border:2px solid var(--line);background:var(--surf);font-weight:700;font-size:16px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.stch button.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+.stch button small{font-weight:500;font-size:12.5px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -194,7 +248,7 @@ function okCfg(c){return c&&c.apiKey&&c.projectId&&String(c.apiKey).indexOf('PAS
 var SAVED=null;try{SAVED=JSON.parse(localStorage.getItem('mics_cfg')||'null');}catch(e){}
 var CFG=okCfg(SAVED)||okCfg(window.MICS_FIREBASE);
 var COLLS=['vendors','partners','projects','log','meta'];
-var S={access:[],vendors:[],partners:[],projects:[],log:[],meta:[],user:null,authKnown:false,ready:false,pending:false,online:navigator.onLine!==false,sdkFail:false,err:'',mode:CFG?'cloud':'local'};
+var S={access:[],vendors:[],partners:[],projects:[],log:[],meta:[],pprojects:[],msgs:[],steps:[],notes:[],people:[],seen:[],portalErr:'',user:null,authKnown:false,ready:false,pending:false,online:navigator.onLine!==false,sdkFail:false,err:'',mode:CFG?'cloud':'local'};
 var B=null;           /* storage backend (local or cloud) */
 var EDIT=false;       /* true while a form/share screen is open: live updates must not redraw it */
 var SH=null,BCS=null;          /* share screen state */
@@ -356,7 +410,7 @@ function cloudBackend(){
   return {
     maxBytes:10*1024*1024,
     init:function(){
-      base=fs.collection('shared').doc('main');
+      base=fs.collection('shared').doc('main');portalStart();
       unsubs.push(fs.collection('shared').doc('access').onSnapshot(function(d){S.access=(d.exists&&d.data().emails)||[];refresh();},function(){}));
       var left=COLLS.length;
       return new Promise(function(res){
@@ -402,7 +456,7 @@ function cloudBackend(){
       for(var i=0;i<n;i++)jobs.push(base.collection('files').doc(d.id+'_'+i)['delete']());
       return navigator.onLine===false?Promise.resolve():Promise.race([Promise.all(jobs),delay(15000)]);
     },
-    signOut:function(){unsubs.forEach(function(u){try{u();}catch(e){}});unsubs=[];COLLS.forEach(function(c){S[c]=[];});S.access=[];S.ready=false;return auth.signOut();}
+    signOut:function(){unsubs.forEach(function(u){try{u();}catch(e){}});unsubs=[];COLLS.forEach(function(c){S[c]=[];});PKEYS.forEach(function(k){S[k]=[];});S.access=[];S.ready=false;return auth.signOut();}
   };
 }
 function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
@@ -484,7 +538,7 @@ function commitDocs(ds,onProg){
 }
 function openDoc(d){
   toast('Opening…');
-  B.getFile(d).then(function(blob){
+  (d.p?pGetFile(d):B.getFile(d)).then(function(blob){
     document.getElementById('toast').hidden=true;
     if(/^image\//.test(blob.type||d.type)){
       var u=URL.createObjectURL(blob),box=h('div',{class:'lightbox'},
@@ -531,13 +585,13 @@ function notFound(parent){return [bar('Not found',parent),page(h('p',{class:'emp
 
 function render(){
   var p=parts(),out,navOn=false;
-  EDIT=false;
+  EDIT=false;PUPD=null;
   try{
     if(S.mode==='cloud'&&!S.user)out=S.sdkFail?vFail():(S.authKnown?vLogin():vSplash());
     else if(!S.ready)out=vSplash();
     else{
       var a=p[0],b=p[1],c=p[2];
-      navOn=a!=='share'&&!((a==='vendors'||a==='partners'||a==='projects')&&(b==='new'||b==='edit'));
+      navOn=a!=='share'&&a!=='chat'&&!((a==='vendors'||a==='partners'||a==='projects')&&(b==='new'||b==='edit'));
       if(!a)out=vHome();
       else if(a==='vendors'||a==='partners'){
         if(!b)out=vVendorHub(a);
@@ -555,6 +609,7 @@ function render(){
         else out=vProjectHub();
       }else if(a==='share')out=vShare(b,c);
       else if(a==='broadcast')out=vBroadcast();
+      else if(PORTAL_PAGES.indexOf(a)>=0)out=!pOn()?vNeedCloud():a==='desk'?vDesk():a==='chats'?vChats():a==='chat'?vChat(b):a==='pdash'?vPDash():a==='updates'?vUpdates():vPortal();
       else if(a==='more')out=vMore();
       else if(a==='log')out=vLog();
       else out=vHome();
@@ -563,7 +618,7 @@ function render(){
     out=[bar('Something went wrong','' ),page(h('p',{class:'err',text:String(e&&e.message||e)}),h('button',{class:'btn',onclick:function(){go('');}},'Go home'))];
     if(window.console)console.error(e);
   }
-  if(navOn)out=[].concat(out,[navBar(parts()[0]||'')]);
+  if(navOn)out=[].concat(out,[navBar(PORTAL_PAGES.indexOf(parts()[0])>=0?'partners':(parts()[0]||''))]);
   mount(out);
 }
 function navBar(a){
@@ -610,7 +665,7 @@ function vHome(){
           h('div',null,h('h2',{text:'Partners'}),h('p',{text:npt+(npt===1?' partner':' partners')+' · share projects with your fee'}))),
         h('button',{class:'big bro h',type:'button',onclick:function(){go('broadcast');}},
           h('span',{class:'ic img'},icon('mega',44)),
-          h('div',null,h('h2',{text:'Broadcast'}),h('p',{text:'Send a project to everyone in one tap'})))))];
+          h('div',null,h('h2',{text:'Broadcast'}),h('p',{text:'Send a project to everyone in one tap'}))),deskHome()))];
 }
 function vVendorHub(k){
   var K=KIND[k];
@@ -620,7 +675,7 @@ function vVendorHub(k){
         h('button',{class:'big two',type:'button',onclick:function(){go(k+'/new');}},
           h('span',{class:'ic'},icon('plus',30)),h('div',null,h('h2',{text:'+ '+K.One}),h('p',{text:'Phone, GST, documents · next code '+K.pre+nextNum(k)}))),
         h('button',{class:'big'+(k==='partners'?' par':''),type:'button',onclick:function(){go(k+'/list');}},
-          h('span',{class:'ic img'},(k==='partners'?icon('link',44):iconImg(K.img,K.ic,36))),h('div',null,h('h2',{text:K.many}),h('p',{text:S[k].length+' saved · search, call, edit, delete'}))))) ];
+          h('span',{class:'ic img'},(k==='partners'?icon('link',44):iconImg(K.img,K.ic,36))),h('div',null,h('h2',{text:K.many}),h('p',{text:S[k].length+' saved · search, call, edit, delete'})))),k==='partners'?deskTile():null) ];
 }
 function tile(ic,title,sub,fn,cls){
   return h('button',{class:'tile '+(cls||''),type:'button',onclick:fn},h('span',{class:'ic'},icon(ic,22)),h('div',null,h('b',{text:title}),sub?h('small',{text:sub}):null));
@@ -717,12 +772,14 @@ function vVendorForm(k,id){
   save1.addEventListener('click',function(){
     function t(key){return f[key].value.trim();}
     var rec={name:t('name'),category:t('category'),contact:t('contact'),phone:t('phone'),waPhone:t('waPhone'),email:t('email'),city:t('city'),gst:t('gst').toUpperCase(),rating:Number(rating.value),status:status.value,notes:notes.value.trim()};
-    if(isP)rec.terms=terms.value.trim();
+    if(isP){rec.terms=terms.value.trim();rec.portalEmail=t('portalEmail').toLowerCase();}
     var m='';
     if(!rec.name)m=isP?'Enter the partner or firm name.':'Enter the company name.';
     else if(digits(rec.phone).length<7)m='Enter a valid phone number.';
     else if(rec.waPhone&&digits(rec.waPhone).length<7)m='WhatsApp number looks too short. Leave it empty to use the phone number.';
     else if(rec.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rec.email))m='Enter a valid email address.';
+    else if(isP&&rec.portalEmail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rec.portalEmail))m='Enter a valid Google email for partner sign-in.';
+    else if(isP&&rec.portalEmail&&S.partners.some(function(o){return (!v||o.id!==v.id)&&String(o.portalEmail||'').toLowerCase()===rec.portalEmail;}))m='This sign-in email is already used by another partner.';
     else if(rec.gst&&rec.gst.length!==15)m='GST number should be 15 characters, or leave it empty.';
     else{var d=waNum(rec.phone);S[k].forEach(function(o){if((!v||o.id!==v.id)&&waNum(o.phone)===d)m='This phone number already belongs to '+(o.code||o.id)+' ('+o.name+').';});}
     if(m){err.textContent=m;return;}
@@ -731,7 +788,7 @@ function vVendorForm(k,id){
       var now=Date.now(),out;
       if(v)out=Object.assign({},v,rec,{docs:docs,updatedAt:now});
       else{var c=K.pre+nextNum(k);out=Object.assign({id:c,code:c},rec,{docs:docs,createdAt:now,updatedAt:now});}
-      save(k,out);toast(v?K.One+' updated':'Saved as '+out.code);
+      save(k,out);if(isP)syncPortalAccess(true);if(!v)portalNewContact(k,out);toast(v?K.One+' updated':'Saved as '+out.code);
       if(v)goBack(k+'/list');else location.replace('#'+k+'/view/'+out.id);
     },function(e){err.textContent=e.message||'Could not save.';save1.disabled=false;save1.textContent='Save '+K.one;});
   });
@@ -745,6 +802,7 @@ function vVendorForm(k,id){
         fld('Phone *',I('phone',{type:'tel',inputmode:'tel',placeholder:'10-digit mobile'})),
         fld('WhatsApp number',I('waPhone',{type:'tel',inputmode:'tel',placeholder:'Leave empty if same as phone'})),
         fld('Email',I('email',{type:'email',inputmode:'email',autocapitalize:'off'})),
+        isP?fld('Partner portal sign-in (Google email)',I('portalEmail',{type:'email',inputmode:'email',autocapitalize:'off',placeholder:'name@gmail.com'}),'The partner signs in to MICS Partners with this Google account. Leave empty for no portal access.'):null,
         h('div',{class:'row2'},fld('City',I('city')),fld('GST number',I('gst',{autocapitalize:'characters',maxlength:'15'}))),
         h('div',{class:'row2'},fld('Rating',rating),fld('Status',status)),
         isP?fld('Partnership terms',terms,'Private. Not included in messages.'):null,
@@ -856,7 +914,7 @@ function askDeleteVendor(v,fromDetail){
       h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:close},'Cancel'),
         h('button',{class:'btn dang',type:'button',onclick:function(){
           (v.docs||[]).forEach(function(d){try{B.delFile(d)['catch'](function(){});}catch(e){}});
-          remove(k,v.id);close();toast(K.One+' deleted');if(fromDetail)go(k+'/list');}},'Delete')));
+          remove(k,v.id);if(k==='partners')syncPortalAccess(true);close();toast(K.One+' deleted');if(fromDetail)go(k+'/list');}},'Delete')));
   });
 }
 
@@ -917,12 +975,16 @@ function vProjectForm(id){
     calcBox.append(h('span',{style:'font-size:20px;font-weight:800',text:trimN(n,4)+'% of '+fmtCr(v)+' = '+rupeesWords(r)}),h('span',{text:'Exactly '+inr(Math.round(r))}));
   }
   [valIn,feeIn].forEach(function(e){e.addEventListener('input',calc);});basisSel.addEventListener('change',calc);
+  var po0=(p&&p.portal)||{show:!p,value:true,fee:false,docs:true};
+  function CK(k,title,sub){var e=h('input',{type:'checkbox'});e.checked=!!po0[k];return {e:e,row:h('label',{class:'sw'},e,h('span',null,title,h('small',{text:sub})))};}
+  var ckShow=CK('show','Show this project to partners','They see it in MICS Partners and get an update.'),ckVal=CK('value','Show estimated project value','Hidden unless you tick this.'),ckFee=CK('fee','Show our fee','Hidden unless you tick this.'),ckDoc=CK('docs','Share the project documents','Partners can open them in MICS Partners.');
+  var portalPanel=S.mode==='cloud'?h('div',{class:'panel',style:'background:var(--bg)'},h('div',{class:'sec',text:'Partner portal'}),ckShow.row,ckVal.row,ckFee.row,ckDoc.row,h('p',{class:'note',text:'Client name, private notes and "Project given by" are never shown to partners.'})):null;
   var err=h('p',{class:'err',role:'alert'}),save1=h('button',{class:'btn pri',type:'button'},'Save project');
   save1.addEventListener('click',function(){
     function t(k){return f[k].value.trim();}
     var rec={name:t('name'),client:t('client'),location:t('location'),type:f.type.value,status:f.status.value,validity:f.validity.value,
       valueCr:t('valueCr')===''?'':Number(t('valueCr')),value:'',srcType:f.srcType.value,srcName:t('srcName'),srcPhone:t('srcPhone'),srcNote:t('srcNote'),scope:scope.value.trim(),notes:notes.value.trim(),
-      fee:t('fee')===''?'':Number(t('fee')),feeBasis:f.feeBasis.value,feeNote:feeNote.value.trim()};
+      fee:t('fee')===''?'':Number(t('fee')),feeBasis:f.feeBasis.value,feeNote:feeNote.value.trim(),portal:{show:ckShow.e.checked,value:ckVal.e.checked,fee:ckFee.e.checked,docs:ckDoc.e.checked}};
     var m='';
     if(!rec.name)m='Enter the project name.';
     else if(rec.valueCr!==''&&!(rec.valueCr>=0))m='Enter the project value in crores as a number, for example 25.5.';
@@ -934,7 +996,7 @@ function vProjectForm(id){
       var now=Date.now(),out;
       if(p)out=Object.assign({},p,rec,{docs:docs,updatedAt:now});
       else{var c='PJ-'+nextPNum();out=Object.assign({id:c,code:c,shares:[]},rec,{docs:docs,createdAt:now,updatedAt:now});}
-      save('projects',out);toast(p?'Project updated':'Saved as '+out.code);
+      save('projects',out);publishProject(out);toast(p?'Project updated':'Saved as '+out.code);
       if(p)goBack('projects/list');else location.replace('#projects/view/'+out.id);
     },function(e){err.textContent=e.message||'Could not save.';save1.disabled=false;save1.textContent='Save project';});
   });
@@ -962,7 +1024,7 @@ function vProjectForm(id){
           fld('Name / company',I('srcName',{placeholder:'Who gave you this project'})),
           fld('Phone',I('srcPhone',{type:'tel',inputmode:'tel'})),
           fld('Note',I('srcNote',{placeholder:'e.g. referred at site meeting'}))),
-        fld('Private notes',notes),docsBox(ds,'Project documents'),err)),
+        fld('Private notes',notes),docsBox(ds,'Project documents'),portalPanel,err)),
     footBar(h('button',{class:'btn',type:'button',onclick:function(){goBack('projects/list');}},'Cancel'),save1)];
   calc();return out;
 }
@@ -989,7 +1051,7 @@ function askDeleteProject(p,fromDetail){
     var go1=h('button',{class:'btn dang',type:'button',disabled:true,onclick:function(){
       (p.docs||[]).forEach(function(d){try{B.delFile(d)['catch'](function(){});}catch(e){}});
       save('log',{id:'L'+uid(),kind:'project',code:p.code||p.id,name:p.name,client:p.client||'',location:p.location||'',reason:reason,note:note.value.trim(),at:Date.now(),shared:(p.shares||[]).length});
-      remove('projects',p.id);close();toast('Project deleted: '+reason);if(fromDetail)go('projects/list');}},'Delete');
+      unpublishProject(p.id);remove('projects',p.id);close();toast('Project deleted: '+reason);if(fromDetail)go('projects/list');}},'Delete');
     var chips=h('div',{class:'chips'},REASONS.map(function(r){
       var c=h('button',{class:'cp dang',type:'button',onclick:function(){reason=r;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===c);});go1.disabled=false;}},r);return c;}));
     box.append(h('h3',{text:'Delete '+(p.code||p.id)+'?'}),h('p',{text:p.name}),
@@ -1339,6 +1401,402 @@ function vMore(){
         h('p',{class:'note',text:'CSV needs at least Company and Phone columns. New vendors get the next MI codes.'}),fileR,fileC),
       h('div',{class:'panel'},h('div',{class:'sec',text:'Install'}),installHelp()))];
 }
+
+/* ================= partner desk: code shared by MICS and MICS Partners ================= */
+var STAGES=[['cold','Cold call','Just reached out'],['positive','Positive','Party is interested'],['final','Final stage','Terms being closed'],['done','Deal done','Closed']];
+function stageName(k){for(var i=0;i<STAGES.length;i++)if(STAGES[i][0]===k)return STAGES[i][1];return k||'';}
+function stageIdx(k){for(var i=0;i<STAGES.length;i++)if(STAGES[i][0]===k)return i;return -1;}
+function fmtWhen(t){if(!t)return '';var d=new Date(t);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});}
+function dayLabel(t){
+  var d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);
+  if(d.toDateString()===n.toDateString())return 'Today';
+  if(d.toDateString()===y.toDateString())return 'Yesterday';
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+function stagePill(k){return h('span',{class:'sp '+k,text:stageName(k)});}
+function stageBar(k){var n=stageIdx(k)+1;return h('div',{class:'sbar '+k,'aria-hidden':'true'},[0,1,2,3].map(function(i){return h('i',{class:i<n?'on':''});}));}
+function latestSteps(steps){
+  var m={};steps.slice().sort(function(a,b){return a.ts-b.ts;}).forEach(function(s){m[s.project+'|'+s.pid]=s;});
+  return Object.keys(m).map(function(k){return m[k];});
+}
+function fileChips(files,open){
+  return (files&&files.length)?h('div',{class:'chips',style:'margin-top:8px'},files.map(function(d){return h('button',{class:'cp',type:'button',onclick:function(){open(d);}},d.name);})):null;
+}
+
+/* Stage-wise dashboard. o: {steps, st:{stage,pid,project,more}, redraw, me, open, del, projects:[{id,code,name}], pending(projectId)->[names], compact} */
+function buildDash(o){
+  var st=o.st,all=o.steps,cur=latestSteps(all),box=h('div',{class:'stack',style:'gap:20px'});
+  var counts={cold:0,positive:0,final:0,done:0};
+  cur.forEach(function(s){if(counts[s.stage]!=null)counts[s.stage]++;});
+  function okS(s){return (!st.pid||s.pid===st.pid)&&(!st.project||s.project===st.project);}
+
+  if(!o.compact){
+    box.append(h('div',null,h('div',{class:'sec',style:'margin-bottom:10px',text:'Deals by stage'}),
+      h('div',{class:'sgrid'},STAGES.map(function(sg){
+        return h('button',{class:'stile '+sg[0]+(st.stage===sg[0]?' on':''),type:'button',onclick:function(){st.stage=st.stage===sg[0]?'':sg[0];o.redraw();}},
+          h('b',{text:String(counts[sg[0]])}),h('span',{text:sg[1]}));}))));
+    var pn={},pj={};all.forEach(function(s){pn[s.pid]=s.byName||'Partner';pj[s.project]=(s.pcode||'')+' · '+(s.pname||'');});
+    (o.projects||[]).forEach(function(p){pj[p.id]=p.code+' · '+p.name;});
+    var selP=h('select',{'aria-label':'Partner',onchange:function(){st.pid=selP.value;o.redraw();}},h('option',{value:'',text:'All partners'}),Object.keys(pn).map(function(k){return h('option',{value:k,text:pn[k]});}));
+    var selJ=h('select',{'aria-label':'Project',onchange:function(){st.project=selJ.value;o.redraw();}},h('option',{value:'',text:'All projects'}),Object.keys(pj).map(function(k){return h('option',{value:k,text:pj[k]});}));
+    selP.value=st.pid||'';selJ.value=st.project||'';
+    box.append(h('div',{class:'stack'},selP,selJ));
+  }
+
+  /* progress board, one card per project */
+  var groups={},order=[];
+  cur.filter(function(s){return okS(s)&&(!st.stage||s.stage===st.stage);}).forEach(function(s){
+    if(!groups[s.project]){groups[s.project]={code:s.pcode,name:s.pname,rows:[],last:0};order.push(s.project);}
+    var g=groups[s.project];g.rows.push(s);if(s.ts>g.last)g.last=s.ts;
+  });
+  if(!st.stage&&!st.pid){(o.projects||[]).forEach(function(p){if(!groups[p.id]&&(!st.project||st.project===p.id)){groups[p.id]={code:p.code,name:p.name,rows:[],last:0};order.push(p.id);}});}
+  order.sort(function(a,b){return groups[b].last-groups[a].last;});
+  var board=h('div',{class:'stack'});
+  if(!o.compact)board.append(h('div',{class:'sec',text:'Progress by project'}));
+  if(!order.length)board.append(h('p',{class:'empty',text:all.length?'Nothing matches these filters.':'No stage updates yet. When a partner updates a project, it shows here.'}));
+  order.forEach(function(pid){
+    var g=groups[pid],card=h('div',{class:'panel',style:o.compact?'padding:0;border:0;background:none':''});
+    if(!o.compact)card.append(h('div',{class:'ph'},h('small',{text:g.code||''}),g.name||'Project'));
+    g.rows.sort(function(a,b){return b.ts-a.ts;}).forEach(function(s){
+      card.append(h('div',{class:'brow'+(o.me&&s.by===o.me?' mine':'')},
+        h('div',{class:'top'},h('div',{class:'nm',text:s.byName||'Partner'}),stagePill(s.stage)),
+        stageBar(s.stage),
+        h('div',{class:'tm',text:'Updated '+fmtWhen(s.ts)}),
+        s.note?h('div',{class:'nt',text:s.note}):null));
+    });
+    var pend=o.pending&&!st.stage&&!st.pid?o.pending(pid):[];
+    if(pend.length)card.append(h('p',{class:'note',style:'padding-top:10px;border-top:1px solid var(--line)',text:'No update yet: '+pend.join(', ')}));
+    if(!g.rows.length&&!pend.length)card.append(h('p',{class:'note',text:'No partner has updated this project yet.'}));
+    board.append(card);
+  });
+  box.append(board);
+
+  /* every step, newest first */
+  var acts=all.filter(function(s){return okS(s)&&(!st.stage||s.stage===st.stage);}).sort(function(a,b){return b.ts-a.ts;});
+  var lim=st.more?acts.length:Math.min(acts.length,20);
+  var feed=h('div',{class:'panel'});
+  feed.append(h('div',{class:'sec',text:'Every step taken ('+acts.length+')'}));
+  if(!acts.length)feed.append(h('p',{class:'note',text:'Nothing yet.'}));
+  acts.slice(0,lim).forEach(function(s){
+    feed.append(h('div',{class:'actr'},
+      h('div',{class:'av',text:String(s.byName||'P').trim().charAt(0).toUpperCase()}),
+      h('div',{class:'main'},
+        h('div',null,h('b',{text:s.byName||'Partner'}),' · '+(s.pcode||'')+' '+(s.pname||'')),
+        h('div',{style:'margin-top:4px'},stagePill(s.stage)),
+        s.note?h('div',{class:'nt',style:'margin-top:6px;white-space:pre-wrap',text:s.note}):null,
+        fileChips(s.files,o.open),
+        h('div',{class:'tm',style:'margin-top:6px',text:fmtWhen(s.ts)}),
+        o.del?h('button',{class:'btn sm',style:'margin-top:8px',type:'button',onclick:function(){o.del(s);}},'Delete this step'):null)));
+  });
+  if(acts.length>lim)feed.append(h('button',{class:'btn',type:'button',onclick:function(){st.more=true;o.redraw();}},'Show all '+acts.length));
+  box.append(feed);
+  return box;
+}
+
+/* Chat bubbles. o: {meFrom:'me'|'partner', open, seenTs, empty} */
+function buildThread(msgs,o){
+  var box=h('div',{class:'thread'}),last='',seenIdx=-1;
+  if(o.seenTs)msgs.forEach(function(m,i){if(m.from===o.meFrom&&m.ts<=o.seenTs)seenIdx=i;});
+  msgs.forEach(function(m,i){
+    var day=new Date(m.ts).toDateString();
+    if(day!==last){last=day;box.append(h('div',{class:'dsep',text:dayLabel(m.ts)}));}
+    var mine=m.from===o.meFrom;
+    box.append(h('div',{class:'bub '+(mine?'mine':'theirs')},
+      m.text?h('div',{class:'bt',text:m.text}):null,
+      (m.files||[]).map(function(d){return h('button',{class:'bf',type:'button',onclick:function(){o.open(d);}},icon('file',18),h('span',{text:d.name}),h('small',{text:fmtSize(d.size||0)}));}),
+      h('div',{class:'bm',text:new Date(m.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+(i===seenIdx?' · Seen':'')})));
+  });
+  if(!msgs.length)box.append(h('p',{class:'empty',text:o.empty||'No messages yet.'}));
+  return box;
+}
+
+/* Composer used by both chats. o: {send(text,files,done), placeholder} Returns {el, setBusy} */
+function buildComposer(o){
+  var ta=h('textarea',{class:'cin',rows:'1',placeholder:o.placeholder||'Type a message','aria-label':'Message'});
+  var files=[],chips=h('div',{class:'chips'}),err=h('p',{class:'err',role:'alert'});
+  var fin=h('input',{type:'file',multiple:true,accept:ACCEPT,hidden:true,onchange:function(){[].forEach.call(fin.files||[],function(f){files.push(f);});fin.value='';drawChips();}});
+  var sendB=h('button',{class:'ibtn pri','aria-label':'Send',type:'button'},icon('send',24));
+  var attB=h('button',{class:'ibtn','aria-label':'Attach files',type:'button',onclick:function(){fin.click();}},icon('clip',24));
+  function drawChips(){chips.replaceChildren();files.forEach(function(f,i){chips.append(h('button',{class:'cp on',type:'button',onclick:function(){files.splice(i,1);drawChips();}},f.name+' ✕'));});chips.hidden=!files.length;}
+  function grow(){ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px';}
+  ta.addEventListener('input',grow);
+  sendB.addEventListener('click',function(){
+    var t=ta.value.trim();if(!t&&!files.length)return;
+    err.textContent='';sendB.disabled=true;
+    o.send(t,files.slice(),function(ok,msg){
+      sendB.disabled=false;
+      if(ok){ta.value='';files.length=0;drawChips();grow();}else err.textContent=msg||'Could not send. Try again.';
+    });
+  });
+  drawChips();
+  var el=h('div',{class:'foot'},h('div',{class:'in col'},err,chips,h('div',{class:'line'},attB,ta,sendB),fin));
+  return {el:el,focus:function(){}};
+}
+
+/* ================= partner desk (owner side) ================= */
+var PMAP={pprojects:'projects',msgs:'msgs',steps:'steps',notes:'notes',people:'people',seen:'seen'};
+var PKEYS=['pprojects','msgs','steps','notes','people','seen'];
+var PUPD=null,PD={stage:'',pid:'',project:'',more:false};
+function pOn(){return S.mode==='cloud'&&!!fs&&!!S.user&&!!B;}
+function pcol(c){return fs.collection('portal').doc('main').collection(PMAP[c]||c);}
+function portalStart(){
+  PKEYS.forEach(function(k){
+    unsubs.push(pcol(k).onSnapshot(function(snap){S[k]=snap.docs.map(function(d){return d.data();});S.portalErr='';portalChanged();},
+      function(e){S.portalErr=(e&&e.code)||'error';portalChanged();}));
+  });
+}
+function portalChanged(){if(PUPD){try{PUPD();}catch(e){}}else refresh();}
+function pput(c,o){var p=pcol(c).doc(o.id).set(clean(o));p['catch'](function(e){toast(niceErr(e));});return p;}
+function pdel(c,id){var p=pcol(c).doc(id)['delete']();p['catch'](function(){});return p;}
+function pPutFile(id,blob){
+  return blob.arrayBuffer().then(function(buf){
+    var u8=new Uint8Array(buf),n=Math.max(1,Math.ceil(u8.length/CH)),sets=[];
+    for(var i=0;i<n;i++)sets.push(pcol('files').doc(id+'_'+i).set({fid:id,i:i,data:fb.firestore.Blob.fromUint8Array(u8.slice(i*CH,(i+1)*CH))}));
+    var all=Promise.all(sets);
+    return (navigator.onLine===false?Promise.resolve():Promise.race([all,delay(120000)])).then(function(){return n;});
+  });
+}
+function pGetFile(d){
+  var n=d.chunks||1,jobs=[];
+  for(var i=0;i<n;i++)jobs.push(pcol('files').doc(d.id+'_'+i).get());
+  return Promise.all(jobs).then(function(snaps){
+    var parts=snaps.map(function(s){if(!s.exists)throw new Error('This file is not available yet. Try again in a moment.');return s.data().data.toUint8Array();});
+    return new Blob(parts,{type:d.type||'application/octet-stream'});
+  });
+}
+function pDelFile(d){
+  var n=d.chunks||1;
+  for(var i=0;i<n;i++)pcol('files').doc(d.id+'_'+i)['delete']()['catch'](function(){});
+}
+function pCopyFile(d){
+  var n=d.chunks||1,jobs=[];
+  for(var i=0;i<n;i++)(function(i){
+    jobs.push(base.collection('files').doc(d.id+'_'+i).get().then(function(s){
+      if(!s.exists)throw new Error('missing');
+      return pcol('files').doc(d.id+'_'+i).set({fid:d.id,i:i,data:s.data().data});
+    }));
+  })(i);
+  return Promise.race([Promise.all(jobs),delay(60000)]);
+}
+function pCommit(items,prog){
+  var out=[],failed=[],chain=Promise.resolve();
+  items.forEach(function(f,i){chain=chain.then(function(){
+    if(prog)prog('Uploading '+(i+1)+' of '+items.length+'…');
+    return shrinkImage(f).then(function(blob){
+      if(blob.size>B.maxBytes){failed.push(f.name+' is larger than '+Math.round(B.maxBytes/1048576)+' MB');return;}
+      var id='f'+uid();
+      return pPutFile(id,blob).then(function(n){out.push({id:id,name:f.name,size:blob.size,type:blob.type||f.type||'application/octet-stream',chunks:n,p:1});});
+    });
+  });});
+  return chain.then(function(){if(failed.length)throw new Error(failed.join('. '));return out;});
+}
+function portalCfg(){for(var i=0;i<S.meta.length;i++)if(S.meta[i].id==='portalcfg')return S.meta[i];return {id:'portalcfg',auto:true};}
+function autoNotify(){return portalCfg().auto!==false;}
+function postNote(kind,title,text,ref){
+  if(!pOn())return;
+  pput('notes',{id:'N'+uid(),kind:kind,title:title,text:text||'',ref:ref||'',by:myName()||'',ts:Date.now()});
+}
+function portalNewContact(k,r){
+  if(!pOn()||!autoNotify())return;
+  var bits=[r.name,r.category,r.city].filter(Boolean).join(' · ');
+  postNote(k==='vendors'?'vendor':'partner',k==='vendors'?'New vendor added':'New partner added',bits,r.id);
+}
+function ppOf(id){for(var i=0;i<S.pprojects.length;i++)if(S.pprojects[i].id===id)return S.pprojects[i];return null;}
+function unpublishProject(id){var old=ppOf(id);if(!old)return;(old.docs||[]).forEach(pDelFile);pdel('pprojects',id);S.pprojects=S.pprojects.filter(function(x){return x.id!==id;});}
+function publishProject(p){
+  if(!pOn())return Promise.resolve();
+  var po=p.portal||{},old=ppOf(p.id);
+  if(!po.show){unpublishProject(p.id);return Promise.resolve();}
+  var docs=po.docs===false?[]:(p.docs||[]),oldDocs=(old&&old.docs)||[],have={};
+  oldDocs.forEach(function(d){have[d.id]=1;});
+  return Promise.all(docs.map(function(d){
+    if(have[d.id])return Promise.resolve(d);
+    return pCopyFile(d).then(function(){return d;},function(){return null;});
+  })).then(function(res){
+    var out=res.filter(Boolean).map(function(d){return {id:d.id,name:d.name,label:d.label||'',size:d.size||0,type:d.type||'',chunks:d.chunks||1,p:1};});
+    var keep={};out.forEach(function(d){keep[d.id]=1;});
+    oldDocs.forEach(function(d){if(!keep[d.id])pDelFile(d);});
+    var ft=feeText(p),vc=valCr(p);
+    var pp={id:p.id,code:p.code||p.id,name:p.name,location:p.location||'',type:p.type||'',status:p.status||'',validity:p.validity||'',scope:p.scope||'',
+      valueCr:po.value&&vc!=null?vc:null,fee:po.fee&&ft?ft+(p.feeNote?' ('+p.feeNote+')':''):'',docs:out,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()};
+    pput('pprojects',pp);
+    if(!old&&autoNotify())postNote('project','New project published',(p.code||p.id)+' · '+p.name+(p.location?' · '+p.location:''),p.id);
+  });
+}
+function syncPortalAccess(quiet){
+  if(!pOn())return;
+  var want={},list=[];
+  S.partners.forEach(function(x){
+    var e=String(x.portalEmail||'').trim().toLowerCase();
+    if(!e||x.status==='Do not use')return;
+    if(!want[e]){want[e]=1;list.push(e);}
+    pput('people',{id:e,pid:x.id,name:x.name,contact:x.contact||'',code:x.code||x.id});
+  });
+  S.people.forEach(function(pe){if(!want[pe.id])pdel('people',pe.id);});
+  fs.collection('portal').doc('access').set({emails:list}).then(function(){if(!quiet)toast('Partner access updated ('+list.length+')');},function(e){toast(niceErr(e));});
+}
+function seenDoc(id){for(var i=0;i<S.seen.length;i++)if(S.seen[i].id===id)return S.seen[i];return null;}
+function threadOf(pt){return String(pt.portalEmail||'').trim().toLowerCase();}
+function msgsFor(th){return S.msgs.filter(function(m){return m.thread===th;}).sort(function(a,b){return a.ts-b.ts;});}
+function unreadFrom(th){var s=seenDoc('m_'+th),t=s?s.ts:0;return S.msgs.filter(function(m){return m.thread===th&&m.from==='partner'&&m.ts>t;}).length;}
+function newSteps(){var s=seenDoc('m_dash'),t=s?s.ts:0;return S.steps.filter(function(x){return x.ts>t;}).length;}
+var markedD=0;
+function totalUnread(){var n=0;S.partners.forEach(function(pt){var th=threadOf(pt);if(th)n+=unreadFrom(th);});return n;}
+function deskCount(){return totalUnread()+newSteps();}
+function addBadge(el,n){if(n>0)el.append(h('span',{class:'bdg corner',text:n>99?'99+':String(n)}));return el;}
+function portalUrl(){return new URL('partner.html',location.href).href.split('#')[0];}
+function portalBanner(){
+  if(S.portalErr==='permission-denied')return h('div',{class:'banner dang',text:'Partner features need the new Firestore rules. Paste the rules file into Firebase > Firestore > Rules and tap Publish.'});
+  return null;
+}
+function vNeedCloud(){
+  return [bar('Partner desk',''),page(h('p',{class:'empty',text:'Partner chat and the dashboard need Google sign-in. Turn it on under More > Turn on Google sign-in.'}),h('button',{class:'btn pri',type:'button',onclick:function(){go('more');}},'Open More'))];
+}
+function deskTile(){return h('button',{class:'tile wide',type:'button',onclick:function(){go('desk');}},h('span',{class:'ic'},icon('chat')),h('div',null,h('b',{text:'Partner desk'}),h('small',{text:'Chat, progress dashboard, updates'})),icon('arrow',20));}
+
+function vDesk(){
+  var un=totalUnread(),active=latestSteps(S.steps).length;
+  var t1=tile('chat','Chats',un?un+' new message'+(un===1?'':'s'):'Message each partner',function(){go('chats');},un?'acc':'');
+  return [bar('Partner desk','',syncChip()),
+    h('div',{class:'page'},portalBanner(),
+      h('div',{class:'grid'},
+        addBadge(t1,un),
+        addBadge(tile('list','Dashboard',active?active+(active===1?' deal':' deals')+' tracked · cold call to deal done':'Stage by stage progress',function(){go('pdash');}),newSteps()),
+        tile('mega','Updates',S.notes.length+' sent · new projects, vendors, partners',function(){go('updates');}),
+        tile('link','Portal setup','Link, who can sign in, settings',function(){go('portal');})),
+      h('p',{class:'note',text:'Partners use a separate page (MICS Partners). They only see the projects you publish to them, never your fee unless you allow it, and never your vendor list.'}))];
+}
+
+function vChats(){
+  var rows=S.partners.filter(function(p){return threadOf(p);}),no=S.partners.filter(function(p){return !threadOf(p);});
+  function lastTs(p){var m=msgsFor(threadOf(p));return m.length?m[m.length-1].ts:0;}
+  rows.sort(function(a,b){return lastTs(b)-lastTs(a)||a.name.localeCompare(b.name);});
+  return [bar('Partner chats','desk',syncChip()),
+    h('div',{class:'page'},portalBanner(),
+      rows.length?h('div',{class:'list'},rows.map(function(p){
+        var th=threadOf(p),m=msgsFor(th),l=m[m.length-1],un=unreadFrom(th);
+        var c=h('button',{class:'card tap',type:'button',style:'text-align:left',onclick:function(){go('chat/'+encodeURIComponent(p.id));}},
+          h('div',{class:'av',text:p.name.trim().charAt(0).toUpperCase()}),
+          h('div',{class:'main'},h('div',{class:'t',text:p.name}),
+            h('div',{class:'s',text:l?(l.from==='me'?'You: ':'')+(l.text||'📎 '+((l.files||[])[0]||{}).name):'No messages yet'})),
+          h('div',{style:'display:flex;flex-direction:column;align-items:flex-end;gap:6px'},l?h('span',{class:'note',text:fmtAt(l.ts)}):null,un?h('span',{class:'bdg',text:String(un)}):null));
+        return c;})):h('p',{class:'empty',text:'No partner has a sign-in email yet. Open a partner and fill in "Partner portal sign-in (Google email)".'}),
+      no.length?h('div',{class:'panel'},h('div',{class:'sec',text:'No sign-in email yet'}),
+        no.map(function(p){return h('div',{class:'docrow'},h('div',{class:'main'},h('div',{class:'t',text:p.name})),h('button',{class:'btn sm',type:'button',onclick:function(){go('partners/edit/'+encodeURIComponent(p.id));}},'Add email'));})):null)];
+}
+
+function vChat(pid){
+  var pt=null;S.partners.forEach(function(x){if(x.id===pid)pt=x;});
+  if(!pt)return notFound('chats');
+  var th=threadOf(pt);
+  if(!th)return [bar(pt.name,'chats'),page(h('p',{class:'empty',text:'Add a sign-in email in this partner\'s profile first. The partner uses it to open MICS Partners.'}),h('button',{class:'btn pri',type:'button',onclick:function(){go('partners/edit/'+encodeURIComponent(pt.id));}},'Edit partner'))];
+  EDIT=true;
+  var holder=h('div'),marked=0,first=true;
+  var comp=buildComposer({placeholder:'Type a message',send:function(text,files,done){
+    pCommit(files,null).then(function(docs){
+      pput('msgs',{id:'M'+uid(),thread:th,from:'me',by:myName()||'Maxis Infra',text:text,files:docs,ts:Date.now()});
+      done(true);
+    },function(e){done(false,e.message);});
+  }});
+  function draw(){
+    var near=first||(window.innerHeight+window.scrollY>=document.body.scrollHeight-160);
+    var ms=msgsFor(th),sa=seenDoc('a_'+th);
+    holder.replaceChildren(buildThread(ms,{meFrom:'me',open:openDoc,seenTs:sa?sa.ts:0,empty:'No messages yet. Say hello to '+pt.name+'.'}));
+    var lastIn=0;ms.forEach(function(m){if(m.from==='partner'&&m.ts>lastIn)lastIn=m.ts;});
+    var s=seenDoc('m_'+th);
+    if(lastIn&&(!s||s.ts<lastIn)&&marked<lastIn){marked=lastIn;pput('seen',{id:'m_'+th,ts:Math.max(Date.now(),lastIn)});}
+    if(near){window.scrollTo(0,document.body.scrollHeight);}
+    first=false;
+  }
+  PUPD=draw;
+  setTimeout(draw,0);
+  return [bar(pt.name,'chats',syncChip(true)),h('div',{class:'page'},portalBanner(),
+    h('p',{class:'note',text:'One-to-one chat with '+pt.name+'. Signed in as '+th+'.'}),holder),comp.el];
+}
+
+function markDash(){var lt=0;S.steps.forEach(function(x){if(x.ts>lt)lt=x.ts;});var s=seenDoc('m_dash');if(lt&&(!s||s.ts<lt)&&markedD<lt){markedD=lt;pput('seen',{id:'m_dash',ts:Math.max(Date.now(),lt)});}}
+function vPDash(){
+  var holder=h('div');
+  function draw(){
+    holder.replaceChildren(buildDash({steps:S.steps,st:PD,redraw:draw,open:openDoc,
+      projects:S.pprojects.map(function(p){return {id:p.id,code:p.code,name:p.name};}),
+      pending:function(pid){var have={};S.steps.forEach(function(s){if(s.project===pid)have[s.pid]=1;});return S.partners.filter(function(x){return threadOf(x)&&!have[x.id];}).map(function(x){return x.name;});},
+      del:function(s){sheet(function(box,close){box.append(h('h3',{text:'Delete this step?'}),h('p',{text:(s.byName||'Partner')+' · '+stageName(s.stage)+' · '+(s.pcode||'')}),
+        h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:close},'Cancel'),h('button',{class:'btn dang',type:'button',onclick:function(){S.steps=S.steps.filter(function(x){return x.id!==s.id;});pdel('steps',s.id);close();draw();}},'Delete')));});}}));
+  }
+  PUPD=function(){draw();markDash();};draw();markDash();
+  return [bar('Partner dashboard','desk',syncChip(true)),h('div',{class:'page'},portalBanner(),holder)];
+}
+
+function noteWhatsApp(n){
+  var pts=S.partners.filter(function(p){return threadOf(p);});
+  var text=n.title+(n.text?'\n'+n.text:'')+'\n\nOpen MICS Partners: '+portalUrl()+'\n\nMaxis Infra & Consultancy Services';
+  sheet(function(box,close){
+    box.append(h('h3',{text:'Send on WhatsApp'}),h('p',{class:'note',text:'WhatsApp cannot message everyone at once. Tap each partner to send.'}),
+      pts.length?pts.map(function(p){return h('a',{class:'btn',style:'flex:none',href:waHref(p,text),target:'_blank',rel:'noopener'},icon('chat',20),p.name);}):h('p',{class:'note',text:'No partners with portal access.'}),
+      h('button',{class:'btn',type:'button',onclick:close},'Close'));
+  });
+}
+function vUpdates(){
+  EDIT=true;
+  var ti=h('input',{type:'text',autocomplete:'off',placeholder:'e.g. Site visit this Saturday'}),tx=h('textarea',{placeholder:'Message for all partners'});
+  var list=h('div',{class:'list'});
+  function draw(){
+    list.replaceChildren();
+    var ns=S.notes.slice().sort(function(a,b){return b.ts-a.ts;});
+    if(!ns.length)list.append(h('p',{class:'empty',text:'Nothing sent yet. New projects, vendors and partners are announced here automatically.'}));
+    ns.forEach(function(n){
+      list.append(h('div',{class:'card',style:'flex-direction:column;align-items:stretch'},
+        h('div',{class:'main'},h('span',{class:'code',text:n.kind==='project'?'Project':n.kind==='vendor'?'Vendor':n.kind==='partner'?'Partner':'Message'}),h('div',{class:'t',text:n.title}),n.text?h('div',{class:'s',text:n.text}):null,h('div',{class:'note',text:fmtWhen(n.ts)})),
+        h('div',{class:'row2'},h('button',{class:'btn sm',type:'button',onclick:function(){noteWhatsApp(n);}},icon('chat',18),'WhatsApp'),
+          h('button',{class:'btn sm dang',type:'button',onclick:function(){S.notes=S.notes.filter(function(x){return x.id!==n.id;});pdel('notes',n.id);draw();}},'Delete'))));
+    });
+  }
+  PUPD=draw;draw();
+  return [bar('Updates to partners','desk',syncChip(true)),
+    h('div',{class:'page'},portalBanner(),
+      h('div',{class:'panel'},h('div',{class:'sec',text:'Post an update'}),
+        h('p',{class:'note',text:'Appears in every partner\'s Updates list the next time they open MICS Partners.'}),
+        fld('Title',ti),fld('Message',tx),
+        h('button',{class:'btn pri',type:'button',onclick:function(){
+          if(!ti.value.trim()){toast('Enter a title.');return;}
+          postNote('message',ti.value.trim(),tx.value.trim(),'');ti.value='';tx.value='';toast('Posted');}},icon('mega',20),'Post to all partners')),
+      list)];
+}
+
+function vPortal(){
+  EDIT=true;
+  var pts=S.partners.filter(function(p){return threadOf(p);});
+  var url=portalUrl();
+  var sw=h('input',{type:'checkbox'});sw.checked=autoNotify();
+  sw.addEventListener('change',function(){save('meta',{id:'portalcfg',auto:sw.checked});toast(sw.checked?'Automatic updates on':'Automatic updates off');});
+  var invite='You are invited to MICS Partners, where you can chat with us, see the projects we share and update your progress.\nOpen: '+url+'\nSign in with the Google account you gave us.\n\nMaxis Infra & Consultancy Services';
+  return [bar('Portal setup','desk',syncChip(true)),
+    h('div',{class:'page'},portalBanner(),
+      h('div',{class:'panel'},h('div',{class:'sec',text:'Partner page link'}),
+        h('p',{style:'overflow-wrap:anywhere;font-weight:600',text:url}),
+        h('div',{class:'row2'},
+          h('button',{class:'btn',type:'button',onclick:function(){copyText(url);}},'Copy link'),
+          h('button',{class:'btn pri',type:'button',onclick:function(){
+            if(navigator.share){navigator.share({title:'MICS Partners',text:invite})['catch'](function(){});}else{copyText(invite);}}},icon('send',20),'Share invite')),
+        h('p',{class:'note',text:'Partners open this link on their phone, sign in with the Google email you saved for them, then choose Install / Add to Home screen.'})),
+      h('div',{class:'panel'},h('div',{class:'sec',text:'Automatic updates'}),
+        h('label',{class:'sw'},sw,h('span',null,'Tell partners when I add a project, vendor or partner',h('small',{text:'A short note appears in their Updates list. Only the name, category and city are shown, never phone numbers.'})))),
+      h('div',{class:'panel'},h('div',{class:'sec',text:'Who has access ('+pts.length+')'}),
+        pts.length?pts.map(function(p){var th=threadOf(p),sd=seenDoc('a_'+th);return h('div',{class:'docrow'},h('div',{class:'main'},h('div',{class:'t',text:p.name}),h('div',{class:'note',text:th+(sd?' · has opened MICS Partners':' · not opened yet')})),h('button',{class:'btn sm',type:'button',onclick:function(){go('partners/edit/'+encodeURIComponent(p.id));}},'Edit'));}):h('p',{class:'note',text:'Add a sign-in email in a partner\'s profile to give access.'}),
+        h('button',{class:'btn',type:'button',onclick:function(){syncPortalAccess();}},'Update access now'),
+        h('p',{class:'note',text:'Access updates by itself when you save or delete a partner. Use the button if a partner cannot sign in.'})),
+      h('div',{class:'panel'},h('div',{class:'sec',text:'Firebase file for the partner page'}),
+        h('p',{class:'note',text:'The partner page needs your Firebase settings in firebase-config.js on GitHub. If you only pasted them inside MICS, tap below to get a ready file, then upload it to your repository next to index.html.'}),
+        h('button',{class:'btn',type:'button',disabled:!CFG,onclick:function(){
+          var t='window.MICS_FIREBASE = '+JSON.stringify(CFG,null,2)+';\n';
+          download('firebase-config.js',new Blob([t],{type:'text/javascript'}));}},'Download firebase-config.js')))];
+}
+
+function portalHomeBadge(){return totalUnread();}
+
+var PORTAL_PAGES=['desk','chats','chat','pdash','updates','portal'];
+function deskHome(){var un=deskCount(),b=h('button',{class:'big des h',type:'button',onclick:function(){go('desk');}},h('span',{class:'ic img'},icon('chat',44)),h('div',null,h('h2',{text:'Partner desk'}),h('p',{text:un?un+' new from partners':'Chat, progress dashboard, updates'})));return addBadge(b,un);}
 
 /* ================= start ================= */
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')['catch'](function(){});});}
