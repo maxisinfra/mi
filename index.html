@@ -210,6 +210,7 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-mono
 .bub{max-width:86%;padding:10px 14px;border-radius:18px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere;min-width:0}
 .bub.mine{align-self:flex-end;background:var(--acc);color:var(--acc-ink);border-bottom-right-radius:6px}
 .bub.theirs{align-self:flex-start;background:var(--surf);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bn{font-size:13px;font-weight:800;letter-spacing:.01em;opacity:.92}
 .bt{white-space:pre-wrap;font-size:17px}
 .bm{font-size:12px;opacity:.75;align-self:flex-end}
 .bf{display:flex;align-items:center;gap:8px;text-align:left;background:rgba(0,0,0,.1);border-radius:12px;padding:10px 12px;font-weight:600;min-width:0;color:inherit}
@@ -927,7 +928,7 @@ function pCard(p,mode){
       if(mode==='edit')go('projects/edit/'+encodeURIComponent(p.id));
       else if(mode==='delete')askDeleteProject(p);
       else go('projects/view/'+encodeURIComponent(p.id));}},
-    h('div',{class:'main'},h('span',{class:'code',text:p.code||p.id}),h('span',{class:'pill',text:p.status||'Planning'}),p.validity&&p.validity<new Date().toISOString().slice(0,10)?h('span',{class:'pill bad',text:'Validity over'}):null,
+    h('div',{class:'main'},h('span',{class:'code',text:p.code||p.id}),h('span',{class:'pill',text:p.status||'Planning'}),stageMini(p),p.validity&&p.validity<new Date().toISOString().slice(0,10)?h('span',{class:'pill bad',text:'Validity over'}):null,
       h('div',{class:'t',text:p.name}),sub?h('div',{class:'s',text:sub}):null,
       h('div',{class:'s',text:[p.type,ns?'shared with '+ns:''].filter(Boolean).join(' · ')}),
       p.srcName||(p.srcType&&p.srcType!=='Not set')?h('div',{class:'s',text:'Given by: '+[p.srcName,p.srcType&&p.srcType!=='Not set'?'('+p.srcType+')':''].filter(Boolean).join(' ')}):null),right);
@@ -1038,6 +1039,7 @@ function vProjectDetail(id){
       h('div',{class:'panel'},kv('Client',p.client),kv('Location',p.location),kv('Type',p.type),kv('Validity',p.validity?'Valid till '+fmtDay(p.validity):''),kv('Start',fmtDay(p.start)),kv('Target completion',fmtDay(p.end)),
         kv('Estimated value',valCr(p)!=null?fmtCr(valCr(p)):''),kv('Scope of work',p.scope),kv('Our fee',ft?ft+(p.feeNote?' ('+p.feeNote+')':''):''),kv('Private notes',p.notes)),
       (p.srcType&&p.srcType!=='Not set')||p.srcName||p.srcPhone||p.srcNote?h('div',{class:'panel'},h('div',{class:'sec',text:'Project given by'}),kv('Source',p.srcType&&p.srcType!=='Not set'?p.srcType:''),kv('Name / company',p.srcName),kv('Phone',p.srcPhone),kv('Note',p.srcNote),p.srcPhone?h('div',{class:'callrow',style:'grid-template-columns:repeat(2,minmax(0,1fr))'},h('a',{class:'btn',href:telHref(p.srcPhone)},icon('phone'),'Call'),h('a',{class:'btn'+(waNum(p.srcPhone)?'':' off'),href:'https://wa.me/'+waNum(p.srcPhone),target:'_blank',rel:'noopener'},icon('chat'),'WhatsApp')):null):null,
+      stagePanel(p),
       h('div',{class:'panel'},h('div',{class:'sec',text:'Project documents'}),docsList(p.docs)),
       h('div',{class:'panel'},h('div',{class:'sec',text:'Shared with'}),
         (p.shares||[]).length?p.shares.map(function(s){var v=byId(s.v);return h('div',{class:'kv'},h('div',{class:'v',text:v?(v.code||v.id)+' · '+v.name:'Deleted contact'}),h('div',{class:'note',text:s.ch+' · '+fmtAt(s.at)}));}):h('p',{class:'note',text:'Not shared with any vendor yet. Recorded when you tap WhatsApp or Email; it does not confirm the message was sent or read.'})),
@@ -1177,9 +1179,11 @@ function vShare(pid,whoKind){
       var v=byId(i),msg=messageFor(p,v),w=waNum(v.waPhone||v.phone);
       sendBox.append(h('div',{class:'docrow'},
         h('div',{class:'main'},h('div',{class:'t',text:(v.code||v.id)+' · '+v.name}),h('div',{class:'note',text:SH.sent[v.id+'WhatsApp']||SH.sent[v.id+'Email']?'Recorded as shared':who(v)})),
+        (p.docs&&p.docs.length)?h('button',{class:'act','aria-label':'Send with documents to '+v.name,type:'button',onclick:function(){shareWithDocs(p,v,msg,SH.docSel,SH.subject,function(){markShared(p,v,'Share sheet');});}},icon('clip')):null,
         h('a',{class:'act wa'+(w?'':' off'),'aria-label':'WhatsApp '+v.name,href:waHref(v,msg),target:'_blank',rel:'noopener',onclick:function(){markShared(p,v,'WhatsApp');}},icon('chat')),
         h('a',{class:'act'+(v.email?'':' off'),'aria-label':'Email '+v.name,href:'mailto:'+(v.email||'')+'?subject='+encodeURIComponent(SH.subject)+'&body='+encodeURIComponent(msg),onclick:function(){markShared(p,v,'Email');}},icon('mail'))));
     });
+    if(p.docs&&p.docs.length){prepFiles(p.docs.filter(function(d){return SH.docSel[d.id]!==false;}),function(){});sendBox.append(h('p',{class:'note',text:'Paperclip button: sends the message with the ticked documents to that one person. In the share sheet pick WhatsApp or Gmail, then their name. The chat and mail buttons send text only.'}));}
     sendBox.append(h('details',{class:'pv'},h('summary',{text:'Preview message'}),h('pre',{text:messageFor(p,byId(ids[0]))})));
   }
   var dp=docPanel({proj:proj,sel:function(){return SH.docSel;},body:function(){var p=proj();return p?bodyFor(p):'';},subject:function(){return SH.subject;},title:'Project documents',
@@ -1259,6 +1263,15 @@ function vBroadcast(){
     });
     actBox.append(det);
     det.addEventListener('toggle',function(){});
+    if(p.docs&&p.docs.length){
+      var det2=h('details',{class:'pv'},h('summary',{text:'Send with documents one by one ('+rs.length+')'}));
+      det2.append(h('p',{class:'note',text:'Tap the paperclip for a person. Your share sheet opens with the message and the ticked documents. Choose WhatsApp or Gmail, then their name.'}));
+      rs.forEach(function(v){
+        det2.append(h('div',{class:'docrow'},h('div',{class:'main'},h('div',{class:'t',text:(v.code||v.id)+' · '+v.name}),h('div',{class:'note',text:who(v)})),
+          h('button',{class:'act','aria-label':'Send with documents to '+v.name,type:'button',onclick:function(){shareWithDocs(p,v,messageFor(p,v,st),st.docSel,st.subject,function(){markMany(p,[v.id],'Share sheet');});}},icon('clip'))));
+      });
+      actBox.append(det2);
+    }
     actBox.append(h('details',{class:'pv'},h('summary',{text:'Preview message'}),h('pre',{text:body})));
   }
   var dp=docPanel({proj:proj,sel:function(){return st.docSel;},body:function(){var p=proj();return p?bodyFor(p,st):'';},subject:function(){return st.subject;},title:'WhatsApp group or broadcast list',textOnly:true,
@@ -1458,7 +1471,7 @@ function buildDash(o){
     var g=groups[pid],card=h('div',{class:'panel',style:o.compact?'padding:0;border:0;background:none':''});
     if(!o.compact)card.append(h('div',{class:'ph'},h('small',{text:g.code||''}),g.name||'Project'));
     g.rows.sort(function(a,b){return b.ts-a.ts;}).forEach(function(s){
-      card.append(h('div',{class:'brow'+(o.me&&s.by===o.me?' mine':'')},
+      card.append(h('div',{class:'brow'+(o.me&&s.pid===o.me?' mine':'')},
         h('div',{class:'top'},h('div',{class:'nm',text:s.byName||'Partner'}),stagePill(s.stage)),
         stageBar(s.stage),
         h('div',{class:'tm',text:'Updated '+fmtWhen(s.ts)}),
@@ -1485,7 +1498,7 @@ function buildDash(o){
         h('div',{style:'margin-top:4px'},stagePill(s.stage)),
         s.note?h('div',{class:'nt',style:'margin-top:6px;white-space:pre-wrap',text:s.note}):null,
         fileChips(s.files,o.open),
-        h('div',{class:'tm',style:'margin-top:6px',text:fmtWhen(s.ts)}),
+        h('div',{class:'tm',style:'margin-top:6px',text:fmtWhen(s.ts)+(s.byOwner&&s.pid!=='self'?' · recorded by Maxis Infra':'')}),
         o.del?h('button',{class:'btn sm',style:'margin-top:8px',type:'button',onclick:function(){o.del(s);}},'Delete this step'):null)));
   });
   if(acts.length>lim)feed.append(h('button',{class:'btn',type:'button',onclick:function(){st.more=true;o.redraw();}},'Show all '+acts.length));
@@ -1501,7 +1514,10 @@ function buildThread(msgs,o){
     var day=new Date(m.ts).toDateString();
     if(day!==last){last=day;box.append(h('div',{class:'dsep',text:dayLabel(m.ts)}));}
     var mine=m.from===o.meFrom;
+    var nm=m.by||(m.from==='me'?'Maxis Infra':'Partner');
+    if(m.from==='me'&&nm.toLowerCase().indexOf('maxis')<0)nm+=' · Maxis Infra';
     box.append(h('div',{class:'bub '+(mine?'mine':'theirs')},
+      h('div',{class:'bn',text:nm}),
       m.text?h('div',{class:'bt',text:m.text}):null,
       (m.files||[]).map(function(d){return h('button',{class:'bf',type:'button',onclick:function(){o.open(d);}},icon('file',18),h('span',{text:d.name}),h('small',{text:fmtSize(d.size||0)}));}),
       h('div',{class:'bm',text:new Date(m.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+(i===seenIdx?' · Seen':'')})));
@@ -1694,7 +1710,7 @@ function vChat(pid){
   var holder=h('div'),marked=0,first=true;
   var comp=buildComposer({placeholder:'Type a message',send:function(text,files,done){
     pCommit(files,null).then(function(docs){
-      pput('msgs',{id:'M'+uid(),thread:th,from:'me',by:myName()||'Maxis Infra',text:text,files:docs,ts:Date.now()});
+      pput('msgs',{id:'M'+uid(),thread:th,from:'me',by:senderName(),text:text,files:docs,ts:Date.now()});
       done(true);
     },function(e){done(false,e.message);});
   }});
@@ -1711,7 +1727,8 @@ function vChat(pid){
   PUPD=draw;
   setTimeout(draw,0);
   return [bar(pt.name,'chats',syncChip(true)),h('div',{class:'page'},portalBanner(),
-    h('p',{class:'note',text:'One-to-one chat with '+pt.name+'. Signed in as '+th+'.'}),holder),comp.el];
+    h('p',{class:'note',text:'One-to-one chat with '+pt.name+'. Every message shows who sent it.'}),
+    h('button',{class:'btn',type:'button',style:'flex:none',onclick:function(){chatSendProject(pt,th);}},icon('send',20),'Send a project with documents'),holder),comp.el];
 }
 
 function markDash(){var lt=0;S.steps.forEach(function(x){if(x.ts>lt)lt=x.ts;});var s=seenDoc('m_dash');if(lt&&(!s||s.ts<lt)&&markedD<lt){markedD=lt;pput('seen',{id:'m_dash',ts:Math.max(Date.now(),lt)});}}
@@ -1725,7 +1742,7 @@ function vPDash(){
         h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:close},'Cancel'),h('button',{class:'btn dang',type:'button',onclick:function(){S.steps=S.steps.filter(function(x){return x.id!==s.id;});pdel('steps',s.id);close();draw();}},'Delete')));});}}));
   }
   PUPD=function(){draw();markDash();};draw();markDash();
-  return [bar('Partner dashboard','desk',syncChip(true)),h('div',{class:'page'},portalBanner(),holder)];
+  return [bar('Partner dashboard','desk',syncChip(true)),h('div',{class:'page'},portalBanner(),h('button',{class:'btn pri',type:'button',style:'flex:none',onclick:function(){openStageSheet(null,'self');}},icon('list',20),'Mark a deal stage'),holder)];
 }
 
 function noteWhatsApp(n){
@@ -1794,6 +1811,76 @@ function vPortal(){
 }
 
 function portalHomeBadge(){return totalUnread();}
+
+function senderName(){return myName()||(S.user&&S.user.displayName)||(S.user&&S.user.email)||'Maxis Infra';}
+function selfStageOf(pid){var best=null;S.steps.forEach(function(x){if(x.project===pid&&x.pid==='self'&&(!best||x.ts>best.ts))best=x;});return best;}
+function stageMini(p){var s=selfStageOf(p.id);return s?stagePill(s.stage):null;}
+function sortedProjects(){return S.projects.slice().sort(function(a,b){return codeNum(b.code||b.id)-codeNum(a.code||a.id);});}
+function openStageSheet(p0,pid0){
+  if(!pOn()){toast('Stage tracking needs Google sign-in.');return;}
+  if(!S.projects.length){toast('Add a project first.');return;}
+  sheet(function(box,close){
+    var stage='',projSel=h('select',{'aria-label':'Project'},sortedProjects().map(function(p){return h('option',{value:p.id,text:(p.code||p.id)+' · '+p.name});}));
+    var forSel=h('select',{'aria-label':'Stage for'},h('option',{value:'self',text:'Maxis Infra (my own deal)'}),S.partners.filter(function(x){return threadOf(x);}).map(function(x){return h('option',{value:x.id,text:'Partner: '+x.name});}));
+    projSel.value=p0?p0.id:S.projects[0].id;forSel.value=pid0||'self';
+    var note=h('textarea',{placeholder:'Note (optional)',style:'min-height:64px'}),err=h('p',{class:'err',role:'alert'}),stch=h('div',{class:'stch'});
+    function current(){var best=null;S.steps.forEach(function(x){if(x.project===projSel.value&&x.pid===forSel.value&&(!best||x.ts>best.ts))best=x;});return best;}
+    function drawS(){stch.replaceChildren();STAGES.forEach(function(sg){stch.append(h('button',{class:stage===sg[0]?'on':'',type:'button',onclick:function(){stage=sg[0];drawS();}},sg[1],h('small',{text:sg[2]})));});}
+    function reset(){var c=current();stage=c?c.stage:'';drawS();}
+    projSel.addEventListener('change',reset);forSel.addEventListener('change',reset);reset();
+    box.append(h('h3',{text:'Mark deal stage'}),fld('Project',projSel),fld('Stage for',forSel),h('div',{class:'fld'},h('label',{text:'Stage'}),stch),fld('Note',note),err,
+      h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:close},'Cancel'),h('button',{class:'btn pri',type:'button',onclick:function(){
+        var p=byPid(projSel.value);if(!p){err.textContent='Choose a project.';return;}
+        if(!stage){err.textContent='Choose a stage.';return;}
+        var pt=null;S.partners.forEach(function(x){if(x.id===forSel.value)pt=x;});
+        var st={id:'S'+uid(),project:p.id,pcode:p.code||p.id,pname:p.name,by:S.user.uid,pid:forSel.value,byName:pt?pt.name:'Maxis Infra',stage:stage,note:note.value.trim(),files:[],ts:Date.now(),byOwner:true};
+        S.steps.push(st);pput('steps',st);close();toast('Marked '+stageName(stage));if(PUPD)PUPD();else refresh();}},'Save stage')));
+  });
+}
+function stagePanel(p){
+  if(!pOn())return h('div',{class:'panel'},h('div',{class:'sec',text:'Deal stage'}),h('p',{class:'note',text:'Turn on Google sign-in to track Cold call, Positive, Final stage and Deal done.'}));
+  var mine=selfStageOf(p.id),rows=latestSteps(S.steps.filter(function(x){return x.project===p.id&&x.pid!=='self';}));
+  return h('div',{class:'panel'},h('div',{class:'sec',text:'Deal stage'}),
+    h('div',{class:'brow'},h('div',{class:'top'},h('div',{class:'nm',text:'Maxis Infra'}),mine?stagePill(mine.stage):h('span',{class:'pill',text:'Not set'})),mine?stageBar(mine.stage):null),
+    rows.map(function(s){return h('div',{class:'brow'},h('div',{class:'top'},h('div',{class:'nm',text:s.byName||'Partner'}),stagePill(s.stage)),stageBar(s.stage),h('div',{class:'tm',text:fmtWhen(s.ts)}));}),
+    h('button',{class:'btn pri',type:'button',onclick:function(){openStageSheet(p,'self');}},icon('list',20),'Mark deal stage'));
+}
+function shareWithDocs(p,v,msg,sel,subject,done){
+  var ch=(p.docs||[]).filter(function(d){return sel[d.id]!==false;});
+  prepFiles(ch,function(){});
+  var files=[],ready=true;
+  ch.forEach(function(d){var c=FC[d.id];if(c&&c.file)files.push(c.file);else ready=false;});
+  if(!ready){toast('Preparing the documents. Tap again in a moment.');return;}
+  if(!navigator.share){copyText(msg);toast('This browser cannot open the share sheet. Message copied.');return;}
+  var data={text:msg};if(subject)data.title=subject;if(files.length)data.files=files;
+  if(files.length&&navigator.canShare&&!navigator.canShare({files:files})){copyText(msg);toast('Your phone cannot share these file types. Message copied.');return;}
+  navigator.share(data).then(function(){if(done)done();},function(e){if(e&&e.name==='AbortError')return;copyText(msg);toast('The share sheet did not open. Message copied.');});
+}
+function chatSendProject(pt,th){
+  if(!S.projects.length){toast('Add a project first.');return;}
+  sheet(function(box,close){
+    var sel=h('select',{'aria-label':'Project'},sortedProjects().map(function(p){return h('option',{value:p.id,text:(p.code||p.id)+' · '+p.name});}));
+    function ck(on){var e=h('input',{type:'checkbox'});e.checked=on;return e;}
+    var ckV=ck(true),ckF=ck(true),ckD=ck(true),info=h('p',{class:'note'}),err=h('p',{class:'err',role:'alert'});
+    function row(e,t){return h('label',{class:'sw'},e,h('span',{text:t}));}
+    function drawInfo(){var p=byPid(sel.value),n=p&&p.docs?p.docs.length:0;info.textContent=n?n+(n===1?' document is':' documents are')+' attached to this project.':'No documents are attached to this project.';}
+    sel.addEventListener('change',drawInfo);drawInfo();
+    var send=h('button',{class:'btn pri',type:'button'},icon('send',20),'Send to '+pt.name);
+    send.addEventListener('click',function(){
+      var p=byPid(sel.value);if(!p)return;
+      send.disabled=true;err.textContent='';toast('Sending…');
+      var docs=ckD.checked?(p.docs||[]):[];
+      Promise.all(docs.map(function(d){return pCopyFile(d).then(function(){return {id:d.id,name:d.name,size:d.size||0,type:d.type||'',chunks:d.chunks||1,p:1};});})).then(function(files){
+        var text=bodyFor(p,{mode:'partner',intro:introFor('partner'),opts:{client:false,src:false,value:ckV.checked,fee:ckF.checked}});
+        pput('msgs',{id:'M'+uid(),thread:th,from:'me',by:senderName(),text:text,files:files,ts:Date.now()});
+        close();toast('Project sent to '+pt.name);
+      },function(e){err.textContent='Could not copy a document. Try again.';send.disabled=false;});
+    });
+    box.append(h('h3',{text:'Send a project to '+pt.name}),fld('Project',sel),row(ckV,'Include estimated value'),row(ckF,'Include our fee'),row(ckD,'Attach the project documents'),info,
+      h('p',{class:'note',text:'Client name and "given by" are never included. The message and documents appear in this chat.'}),err,
+      h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:close},'Cancel'),send));
+  });
+}
 
 var PORTAL_PAGES=['desk','chats','chat','pdash','updates','portal'];
 function deskHome(){var un=deskCount(),b=h('button',{class:'big des h',type:'button',onclick:function(){go('desk');}},h('span',{class:'ic img'},icon('chat',44)),h('div',null,h('h2',{text:'Partner desk'}),h('p',{text:un?un+' new from partners':'Chat, progress dashboard, updates'})));return addBadge(b,un);}

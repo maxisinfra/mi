@@ -208,6 +208,7 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-mono
 .bub{max-width:86%;padding:10px 14px;border-radius:18px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere;min-width:0}
 .bub.mine{align-self:flex-end;background:var(--acc);color:var(--acc-ink);border-bottom-right-radius:6px}
 .bub.theirs{align-self:flex-start;background:var(--surf);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bn{font-size:13px;font-weight:800;letter-spacing:.01em;opacity:.92}
 .bt{white-space:pre-wrap;font-size:17px}
 .bm{font-size:12px;opacity:.75;align-self:flex-end}
 .bf{display:flex;align-items:center;gap:8px;text-align:left;background:rgba(0,0,0,.1);border-radius:12px;padding:10px 12px;font-weight:600;min-width:0;color:inherit}
@@ -412,7 +413,7 @@ function buildDash(o){
     var g=groups[pid],card=h('div',{class:'panel',style:o.compact?'padding:0;border:0;background:none':''});
     if(!o.compact)card.append(h('div',{class:'ph'},h('small',{text:g.code||''}),g.name||'Project'));
     g.rows.sort(function(a,b){return b.ts-a.ts;}).forEach(function(s){
-      card.append(h('div',{class:'brow'+(o.me&&s.by===o.me?' mine':'')},
+      card.append(h('div',{class:'brow'+(o.me&&s.pid===o.me?' mine':'')},
         h('div',{class:'top'},h('div',{class:'nm',text:s.byName||'Partner'}),stagePill(s.stage)),
         stageBar(s.stage),
         h('div',{class:'tm',text:'Updated '+fmtWhen(s.ts)}),
@@ -439,7 +440,7 @@ function buildDash(o){
         h('div',{style:'margin-top:4px'},stagePill(s.stage)),
         s.note?h('div',{class:'nt',style:'margin-top:6px;white-space:pre-wrap',text:s.note}):null,
         fileChips(s.files,o.open),
-        h('div',{class:'tm',style:'margin-top:6px',text:fmtWhen(s.ts)}),
+        h('div',{class:'tm',style:'margin-top:6px',text:fmtWhen(s.ts)+(s.byOwner&&s.pid!=='self'?' · recorded by Maxis Infra':'')}),
         o.del?h('button',{class:'btn sm',style:'margin-top:8px',type:'button',onclick:function(){o.del(s);}},'Delete this step'):null)));
   });
   if(acts.length>lim)feed.append(h('button',{class:'btn',type:'button',onclick:function(){st.more=true;o.redraw();}},'Show all '+acts.length));
@@ -455,7 +456,10 @@ function buildThread(msgs,o){
     var day=new Date(m.ts).toDateString();
     if(day!==last){last=day;box.append(h('div',{class:'dsep',text:dayLabel(m.ts)}));}
     var mine=m.from===o.meFrom;
+    var nm=m.by||(m.from==='me'?'Maxis Infra':'Partner');
+    if(m.from==='me'&&nm.toLowerCase().indexOf('maxis')<0)nm+=' · Maxis Infra';
     box.append(h('div',{class:'bub '+(mine?'mine':'theirs')},
+      h('div',{class:'bn',text:nm}),
       m.text?h('div',{class:'bt',text:m.text}):null,
       (m.files||[]).map(function(d){return h('button',{class:'bf',type:'button',onclick:function(){o.open(d);}},icon('file',18),h('span',{text:d.name}),h('small',{text:fmtSize(d.size||0)}));}),
       h('div',{class:'bm',text:new Date(m.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+(i===seenIdx?' · Seen':'')})));
@@ -550,7 +554,7 @@ window.addEventListener('online',function(){render();});
 function unreadChat(){var t=(P.seen&&P.seen.ts)||0;return P.msgs.filter(function(m){return m.from==='me'&&m.ts>t;}).length;}
 function unreadNotes(){var t=(P.seen&&P.seen.notesTs)||0;return P.notes.filter(function(n){return n.ts>t;}).length;}
 function updateTitle(){var n=unreadChat()+unreadNotes();document.title=(n?'('+n+') ':'')+'MICS Partners';}
-function myStep(pid){var best=null;P.steps.forEach(function(s){if(s.project===pid&&s.by===P.me.uid&&(!best||s.ts>best.ts))best=s;});return best;}
+function myStep(pid){var best=null;P.steps.forEach(function(s){if(s.project===pid&&s.pid===P.me.pid&&(!best||s.ts>best.ts))best=s;});return best;}
 function markSeen(kind){
   if(!P.me)return;
   var ref=pcol('seen').doc('a_'+P.email),cur=P.seen||{},ts=0;
@@ -729,7 +733,7 @@ function vProject(id){
   });
   var holder=h('div');
   function draw(){
-    holder.replaceChildren(buildDash({compact:true,steps:P.steps.filter(function(s){return s.project===p.id;}),st:PS,redraw:draw,me:P.me.uid,open:openDoc}));
+    holder.replaceChildren(buildDash({compact:true,steps:P.steps.filter(function(s){return s.project===p.id;}),st:PS,redraw:draw,me:P.me.pid,open:openDoc}));
   }
   PUPD=draw;draw();
   return [bar(p.code,'projects',menuBtn()),
@@ -747,7 +751,7 @@ function vProject(id){
 }
 function vDash(){
   var holder=h('div');
-  function draw(){holder.replaceChildren(buildDash({steps:P.steps,st:DS,redraw:draw,me:P.me.uid,open:openDoc,projects:P.projects.map(function(p){return {id:p.id,code:p.code,name:p.name};})}));}
+  function draw(){holder.replaceChildren(buildDash({steps:P.steps,st:DS,redraw:draw,me:P.me.pid,open:openDoc,projects:P.projects.map(function(p){return {id:p.id,code:p.code,name:p.name};})}));}
   PUPD=draw;draw();
   return [bar('Dashboard','',menuBtn()),h('div',{class:'page'},h('p',{class:'note',text:'Everyone\'s progress, stage by stage: Cold call, Positive, Final stage, Deal done.'}),holder)];
 }
@@ -756,7 +760,7 @@ function vChat(){
   var holder=h('div'),first=true;
   var comp=buildComposer({placeholder:'Type a message',send:function(text,files,done){
     pCommit(files,null).then(function(docs){
-      var m={id:'M'+uid(),thread:P.email,from:'partner',by:P.me.name,text:text,files:docs,ts:Date.now()};
+      var m={id:'M'+uid(),thread:P.email,from:'partner',by:(P.me.contact?P.me.contact+' · ':'')+P.me.name,text:text,files:docs,ts:Date.now()};
       pcol('msgs').doc(m.id).set(m)['catch'](function(e){toast(niceErr(e));});done(true);
     },function(e){done(false,e.message);});
   }});
